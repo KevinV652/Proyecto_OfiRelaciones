@@ -3,6 +3,7 @@ from app.config.database import Base
 
 class Usuario(Base):
     __tablename__ = "usuarios"  # nombre de la tabla
+    _table_args_ = {"schema": "parameters"}  # Esquema de la tabla
 
     id = Column(Integer, primary_key=True, index=True)
     usuario = Column(String(100))

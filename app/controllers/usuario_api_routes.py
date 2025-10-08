@@ -5,6 +5,7 @@ from app.models.UsuarioModel import Usuario
 from app.repositories.usuario_repository import (
     get_usuarios, get_usuario, crear_usuario, eliminar_usuario
 )
+from app.utils.Bcrypt_password import generarPassword
 
 router = APIRouter()
 
@@ -21,8 +22,9 @@ def obtener_usuario(id: int, db: Session = Depends(get_db)):
     return usuario
 
 @router.post("/usuarios")
-def crear_usuario_endpoint(nombres: str, apellidos: str, email: str, password: str, rol: str, db: Session = Depends(get_db)):
-    nuevo = Usuario(nombres=nombres, apellidos=apellidos, email=email, password=password, rol=rol)
+def crear_usuario_endpoint(usuario: str, password: str, db: Session = Depends(get_db)):
+    password_hash = generarPassword(password)
+    nuevo = Usuario(usuario=usuario, password=password)
     creado = crear_usuario(db, nuevo)
     return {"message": "Usuario creado exitosamente", "usuario": creado}
 

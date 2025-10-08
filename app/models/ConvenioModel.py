@@ -3,6 +3,7 @@ from app.config.database import Base
 
 class Convenio(Base):
     __tablename__ = "convenio"  # nombre de la tabla
+    _table_args_ = {"schema": "operations"}
 
     codigo = Column(Integer, primary_key=True)
     nombre = Column(String(200))
